@@ -843,41 +843,66 @@ export function LiveChatWidget({
     }
   };
 
-  const speakViaBrowserSpeech = (spokenText: string, targetLang: Language) => {
-    if (!callActiveRef.current || speakerMutedRef.current) {
-      finishSpeakingTurn();
+  const speakViaBrowserSpeech = (
+    spokenText: string,
+    targetLang: Language,
+    options?: { allowOutsideCall?: boolean; onDone?: () => void }
+  ) => {
+    const allowOutsideCall = Boolean(options?.allowOutsideCall);
+    const notifyDone = () => {
+      if (options?.onDone) {
+        options.onDone();
+      } else {
+        finishSpeakingTurn();
+      }
+    };
+
+    if ((!allowOutsideCall && !callActiveRef.current) || speakerMutedRef.current) {
+      notifyDone();
       return;
     }
 
     if (typeof window === 'undefined') {
-      finishSpeakingTurn();
+      notifyDone();
       return;
     }
 
     if (!window.speechSynthesis) {
-      speechTimeoutRef.current = window.setTimeout(finishSpeakingTurn, 900);
+      if (!allowOutsideCall) {
+        setCallMicHint(
+          targetLang === 'bn'
+            ? 'এই ব্রাউজারে বাংলা ভয়েস সাপোর্ট নেই—নিচে উত্তরটি পড়ুন।'
+            : 'Voice playback is unavailable in this browser—please read the reply on screen.'
+        );
+      }
+      speechTimeoutRef.current = window.setTimeout(notifyDone, 700);
       return;
     }
 
     const executeSpeak = (voices: SpeechSynthesisVoice[]) => {
-      if (!callActiveRef.current || speakerMutedRef.current) {
-        finishSpeakingTurn();
+      if ((!allowOutsideCall && !callActiveRef.current) || speakerMutedRef.current) {
+        notifyDone();
         return;
       }
       try {
         window.speechSynthesis.cancel();
-        const langPrefix = targetLang === 'bn' ? 'bn' : 'en';
-        const matchingVoices = voices.filter((v) =>
-          v.lang.toLowerCase().startsWith(langPrefix)
-        );
+        window.speechSynthesis.resume?.();
 
-        // If browser voices finished loading and ZERO Bengali voice exists on this OS, avoid silent failure
-        if (targetLang === 'bn' && voices.length > 0 && matchingVoices.length === 0) {
+        const langPrefix = targetLang === 'bn' ? 'bn' : 'en';
+        const matchingVoices = voices.filter((v) => {
+          const vl = (v.lang || '').toLowerCase().replace('_', '-');
+          if (vl.startsWith(langPrefix)) return true;
+          if (targetLang === 'bn' && /bangla|bengali|বাংলা/i.test(v.name || '')) {
+            return true;
+          }
+          return false;
+        });
+
+        // Only warn if voices loaded and truly zero Bengali voice exists; still attempt bn-BD utterance so mobile OS TTS engines can resolve it
+        if (targetLang === 'bn' && voices.length > 0 && matchingVoices.length === 0 && !allowOutsideCall) {
           setCallMicHint(
-            'এই ডিভাইসে বাংলা সিস্টেম ভয়েস প্যাক না থাকায় উত্তরটি স্ক্রিনে বাংলায় দেখানো হয়েছে।'
+            'ডিভাইসে বাংলা ভয়েস প্যাক না থাকলে সিস্টেম সেটিংস থেকে Bengali (Bangladesh) ডাউনলোড করুন।'
           );
-          speechTimeoutRef.current = window.setTimeout(finishSpeakingTurn, 700);
-          return;
         }
 
         const utterance = new SpeechSynthesisUtterance(spokenText);
@@ -905,8 +930,9 @@ export function LiveChatWidget({
           Boolean(preferredVoice) &&
           MALE_BROWSER_VOICE_RE.test(preferredVoice!.name) &&
           !FEMALE_BROWSER_VOICE_RE.test(preferredVoice!.name);
-        // Slightly lower pitch only when OS lacks an explicit male voice so fallback never sounds female
-        utterance.rate = targetLang === 'bn' ? (isExplicitMale ? 0.92 : 0.9) : isExplicitMale ? 1.0 : 0.98;
+        // Slightly lower pitch when OS lacks an explicit male Bengali voice so fallback never sounds female
+        utterance.rate =
+          targetLang === 'bn' ? (isExplicitMale ? 0.94 : 0.92) : isExplicitMale ? 1.0 : 0.98;
         utterance.pitch = isExplicitMale ? 0.96 : targetLang === 'bn' ? 0.78 : 0.8;
 
         let resolved = false;
@@ -917,17 +943,30 @@ export function LiveChatWidget({
             window.clearTimeout(speechTimeoutRef.current);
             speechTimeoutRef.current = null;
           }
-          finishSpeakingTurn();
+          notifyDone();
         };
 
         utterance.onend = done;
         utterance.onerror = done;
 
-        const estimatedMs = Math.min(Math.max(spokenText.length * 65, 2200), 14000);
+        const estimatedMs = Math.min(Math.max(spokenText.length * 80, 2600), 16000);
         speechTimeoutRef.current = window.setTimeout(done, estimatedMs);
-        window.speechSynthesis.speak(utterance);
+
+        // Chrome/Android silently drops utterances called synchronously right after cancel()
+        window.setTimeout(() => {
+          if ((!allowOutsideCall && !callActiveRef.current) || speakerMutedRef.current) {
+            done();
+            return;
+          }
+          try {
+            window.speechSynthesis.resume?.();
+            window.speechSynthesis.speak(utterance);
+          } catch {
+            done();
+          }
+        }, 60);
       } catch {
-        finishSpeakingTurn();
+        notifyDone();
       }
     };
 
@@ -947,9 +986,9 @@ export function LiveChatWidget({
       };
 
       window.speechSynthesis.addEventListener?.('voiceschanged', finishWait);
-      window.setTimeout(finishWait, 280);
+      window.setTimeout(finishWait, 1000);
     } catch {
-      finishSpeakingTurn();
+      notifyDone();
     }
   };
 
@@ -965,7 +1004,7 @@ export function LiveChatWidget({
     const cached = ttsClientCacheRef.current.get(cacheKey);
     if (cached) return cached;
 
-    if (isStaticHostingRuntime() || !geminiConfigured) return null;
+    if (isStaticHostingRuntime() || geminiConfigured === false) return null;
 
     const existing = inFlightTtsRef.current.get(cacheKey);
     if (existing) return existing;
@@ -1029,7 +1068,7 @@ export function LiveChatWidget({
     // If complete audio is already cached/in-flight on client or stream returned 204/404, use /api/tts directly
     if (
       isStaticHostingRuntime() ||
-      !geminiConfigured ||
+      geminiConfigured === false ||
       streamDisabledRef.current ||
       ttsClientCacheRef.current.has(cacheKey) ||
       inFlightTtsRef.current.has(cacheKey)
@@ -1383,7 +1422,12 @@ export function LiveChatWidget({
         setSpeakingMsgId(null);
       }
     } else {
-      setSpeakingMsgId(null);
+      speakViaBrowserSpeech(spoken, targetLang, {
+        allowOutsideCall: true,
+        onDone: () => {
+          setSpeakingMsgId((curr) => (curr === msgId ? null : curr));
+        },
+      });
     }
   };
 

@@ -1235,6 +1235,8 @@ async function startServer() {
       res.setHeader('X-Audio-Sample-Rate', '24000');
       res.setHeader('X-Audio-Engine', 'cache-pcm');
       res.setHeader('Cache-Control', 'no-store');
+      res.setHeader('X-Accel-Buffering', 'no');
+      res.setHeader('Content-Encoding', 'identity');
       res.send(cached.buffer.subarray(44));
       return;
     }
@@ -1334,6 +1336,9 @@ async function startServer() {
                     res.setHeader('X-Audio-Engine', 'gemini-4-live');
                     res.setHeader('X-Audio-Voice', liveVoice);
                     res.setHeader('Cache-Control', 'no-store');
+                    res.setHeader('X-Accel-Buffering', 'no');
+                    res.setHeader('Content-Encoding', 'identity');
+                    res.setHeader('Connection', 'keep-alive');
                     res.flushHeaders?.();
                   }
                   pcmChunks.push(pcmBuf);
@@ -1348,7 +1353,7 @@ async function startServer() {
               onerror: (err) => {
                 const msg = String(err?.message || '');
                 if (/429|quota/i.test(msg)) {
-                  ttsModelCooldownUntil.set('gemini-4-live', Date.now() + TTS_QUOTA_COOLDOWN_MS);
+                  ttsModelCooldownUntil.set('gemini-4-live', Date.now() + 8000);
                 }
                 finish();
               },
@@ -1377,7 +1382,7 @@ async function startServer() {
         } catch (err) {
           const formatted = formatGeminiError(err);
           if (formatted.status === 429) {
-            ttsModelCooldownUntil.set('gemini-4-live', Date.now() + TTS_QUOTA_COOLDOWN_MS);
+            ttsModelCooldownUntil.set('gemini-4-live', Date.now() + 8000);
           }
           finish();
         }
