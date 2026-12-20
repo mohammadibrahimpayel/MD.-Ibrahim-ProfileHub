@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141418" />
+      <stop offset="100%" stop-color="#070709" />
+    </linearGradient>
+    <linearGradient id="metal" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC" />
+      <stop offset="55%" stop-color="#CBD5E1" />
+      <stop offset="100%" stop-color="#94A3B8" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1.5" />
+  <!-- Geometric M / I stacked monogram matching official crest -->
+  <path d="M12 24V12H28V24H24V16H22V24H18V16H16V24H12Z" fill="url(#metal)" />
+  <path d="M32 12H42C46.5 12 49 14.5 49 18C49 21.5 46.5 24 42 24H32V12ZM36 16V20H41.5C43.5 20 44.5 19.2 44.5 18C44.5 16.8 43.5 16 41.5 16H36Z" fill="url(#metal)" />
+  <rect x="48" y="20" width="4" height="4" rx="0.8" fill="#D99B26" />
+  <path d="M12 28H16V40H12V28ZM19 28H29V32.5H23V33.5H29V40H19V28ZM32 28H42V32H36V34H42V40H38V37H36V40H32V28Z" fill="url(#metal)" />
+  <rect x="24" y="42" width="4" height="4" rx="0.8" fill="#D99B26" />
+  <path d="M12 44H16V48H22V44H26V52H12V44ZM29 44H33V52H29V44ZM36 44H52V52H48V48H46V52H42V48H40V52H36V44Z" fill="url(#metal)" />
+</svg>

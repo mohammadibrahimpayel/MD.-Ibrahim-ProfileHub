@@ -1,0 +1,273 @@
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-editorial: 'Playfair Display', 'Hind Siliguri', Georgia, serif;
+    --font-display: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  @media (min-width: 1920px) {
+    html {
+      font-size: 17px;
+    }
+  }
+
+  @media (min-width: 2560px) {
+    html {
+      font-size: 18.5px;
+    }
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid #b8862d;
+    outline-offset: 2px;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-editorial {
+    font-family: var(--font-editorial);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  html {
+    scroll-padding-top: 4.75rem;
+  }
+
+  html[lang="bn"] h1,
+  html[lang="bn"] h2,
+  html[lang="bn"] h3,
+  html[lang="bn"] h4,
+  html[lang="bn"] p,
+  html[lang="bn"] span,
+  html[lang="bn"] a,
+  html[lang="bn"] button,
+  html[lang="bn"] dt,
+  html[lang="bn"] dd,
+  html[lang="bn"] li,
+  html[lang="bn"] label,
+  html[lang="bn"] th,
+  html[lang="bn"] td {
+    letter-spacing: 0 !important;
+  }
+
+  html[lang="bn"] .font-editorial {
+    font-family: 'Hind Siliguri', 'Playfair Display', sans-serif;
+  }
+
+  html[lang="bn"] h1,
+  html[lang="bn"] h2,
+  html[lang="bn"] h3,
+  html[lang="bn"] h4,
+  html[lang="bn"] .font-display,
+  html[lang="bn"] .font-editorial {
+    line-height: 1.3;
+  }
+
+  :where(a, button, input, select, textarea) {
+    touch-action: manipulation;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.studio-container {
+  width: 100%;
+  max-width: 78rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+@media (min-width: 640px) {
+  .studio-container {
+    padding-left: max(1.75rem, env(safe-area-inset-left));
+    padding-right: max(1.75rem, env(safe-area-inset-right));
+  }
+}
+
+@media (min-width: 1536px) {
+  .studio-container {
+    max-width: 88rem;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+@media (min-width: 2200px) {
+  .studio-container {
+    max-width: 104rem;
+    padding-left: 3.5rem;
+    padding-right: 3.5rem;
+  }
+}
+
+.bg-studio-grid {
+  background-image:
+    linear-gradient(to right, rgba(164, 145, 110, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(164, 145, 110, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.dark .bg-studio-grid {
+  background-image:
+    linear-gradient(to right, rgba(212, 175, 55, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 175, 55, 0.055) 1px, transparent 1px);
+}
+
+.luxury-gold-rule {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(184, 134, 45, 0.55) 50%,
+    transparent 100%
+  );
+}
+
+@keyframes executive-ring-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes executive-rim-glint {
+  0%,
+  100% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  60% {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+}
+
+.executive-frame-spinner {
+  background: conic-gradient(
+    from 0deg,
+    rgba(212, 175, 55, 0.92) 0deg,
+    rgba(245, 222, 152, 0.95) 68deg,
+    rgba(20, 40, 75, 0.35) 150deg,
+    rgba(212, 175, 55, 0.72) 225deg,
+    rgba(20, 40, 75, 0.25) 300deg,
+    rgba(212, 175, 55, 0.92) 360deg
+  );
+  animation: executive-ring-rotate 12s linear infinite;
+}
+
+.executive-rim-glint {
+  animation: executive-rim-glint 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .executive-frame-spinner,
+  .executive-rim-glint {
+    animation: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #09090b !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .print-cv-section {
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
+  .print-cv-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+  }
+  .print-cv-sheet img {
+    max-height: 274mm !important;
+    width: auto !important;
+    margin: 0 auto !important;
+    display: block !important;
+  }
+  body.printing-receipt-mode #root {
+    display: none !important;
+  }
+  body.printing-receipt-mode .print-receipt-portal {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+  body.printing-receipt-mode .print-receipt-portal img {
+    max-height: 280mm !important;
+    width: auto !important;
+    margin: 0 auto !important;
+    display: block !important;
+  }
+  body.printing-receipt-mode .print-receipt-portal .html-receipt-sheet {
+    max-width: 192mm !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+}

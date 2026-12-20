@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ibrahim ProfileHub</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: #07090d;
+        color: #f6f3ec;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        text-align: center;
+      }
+      .card {
+        max-width: 440px;
+        border: 1px solid rgba(212, 175, 55, 0.35);
+        border-radius: 18px;
+        background: #0e1117;
+        padding: 28px 24px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      }
+      h1 { margin: 0 0 8px; font-size: 20px; color: #f3d88b; }
+      p { margin: 0 0 18px; font-size: 14px; line-height: 1.6; color: #c8c3b8; }
+      a {
+        display: inline-block;
+        padding: 11px 20px;
+        border-radius: 10px;
+        background: linear-gradient(90deg, #d4af37, #b8862d);
+        color: #07090d;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 14px;
+      }
+    </style>
+    <script>
+      (function () {
+        var host = (window.location.hostname || '').toLowerCase();
+        var pathname = window.location.pathname || '/';
+        var segments = pathname.split('/').filter(Boolean);
+        var target = '/';
+        if (host.endsWith('.github.io') && segments.length > 0) {
+          target = '/' + segments[0] + '/';
+          if (segments[1] === 'docs') {
+            target = '/' + segments[0] + '/docs/';
+          }
+        }
+        var fullTarget = target + (window.location.search || '') + (window.location.hash || '');
+        window.__ibrahimHomeTarget = fullTarget;
+        try {
+          var key = 'ip_404_redir_' + pathname;
+          if (!sessionStorage.getItem(key) && pathname !== target) {
+            sessionStorage.setItem(key, '1');
+            window.location.replace(fullTarget);
+          }
+        } catch (e) {
+          if (pathname !== target) {
+            window.location.replace(fullTarget);
+          }
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Ibrahim ProfileHub</h1>
+      <p>পোর্টফোলিও পেজে ফিরে যেতে নিচের বাটনে ক্লিক করুন।<br />Redirecting you to the official portfolio.</p>
+      <a id="home-link" href="./">Open Portfolio</a>
+    </div>
+    <script>
+      var link = document.getElementById('home-link');
+      if (link && window.__ibrahimHomeTarget) {
+        link.setAttribute('href', window.__ibrahimHomeTarget);
+      }
+    </script>
+  </body>
+</html>

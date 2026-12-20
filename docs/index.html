@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Ibrahim ProfileHub — Official CV, Visiting Card, Portfolio & Career Profile</title>
+    <link rel="icon" type="image/png" href="./assets/brand/md-ibrahim-emblem.png" />
+    <script>
+      (function () {
+        var host = (window.location.hostname || '').toLowerCase();
+        if (!host.endsWith('.github.io')) return;
+        var p = window.location.pathname || '/';
+        var segs = p.split('/').filter(Boolean);
+        if (segs.length === 1 && !p.endsWith('/') && !/\.[a-z0-9]+$/i.test(p)) {
+          window.location.replace(
+            p + '/' + (window.location.search || '') + (window.location.hash || '')
+          );
+          return;
+        }
+        if (segs.length >= 2 && segs[1] === 'docs' && !p.endsWith('/') && !/\.[a-z0-9]+$/i.test(p)) {
+          window.location.replace(
+            p + '/' + (window.location.search || '') + (window.location.hash || '')
+          );
+        }
+      })();
+    </script>
+    <meta name="description" content="Ibrahim ProfileHub — Md. Ibrahim's Official CV, Digital Visiting Card, Portfolio, RNI Graphics, 24/7 Scheduling & Ibrahim's Instant Desk Support." />
+    <meta property="og:title" content="Ibrahim ProfileHub — Official CV, Visiting Card, Portfolio & Career Profile" />
+    <meta property="og:description" content="Ibrahim ProfileHub — Md. Ibrahim's Official CV, Digital Visiting Card, Portfolio, RNI Graphics & Complete Career Profile." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-D78kIk3c.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BbLexRAa.css">
+  </head>
+  <body class="bg-[#F6F4EF] text-[#111318] antialiased dark:bg-[#07090D] dark:text-[#F4F1EA]">
+    <noscript>
+      <div style="padding:32px;text-align:center;font-family:sans-serif;background:#07090d;color:#f6f3ec;min-height:100vh;">
+        <h1 style="color:#f3d88b;">Ibrahim ProfileHub</h1>
+        <p>Please enable JavaScript to view Md. Ibrahim's Official CV, Visiting Card, and Portfolio.</p>
+      </div>
+    </noscript>
+    <div id="root"></div>
+    <script>
+      (function () {
+        var host = (window.location.hostname || '').toLowerCase();
+        if (!host.endsWith('.github.io')) return;
+        if (!document.querySelector('script[src="/src/main.tsx"]')) return;
+        var p = window.location.pathname || '/';
+        if (p.indexOf('/docs/') !== -1) return;
+        var segs = p.split('/').filter(Boolean);
+        var repoRoot = segs.length > 0 ? '/' + segs[0] + '/' : '/';
+        var target = repoRoot + 'docs/' + (window.location.search || '') + (window.location.hash || '');
+        try {
+          if (!sessionStorage.getItem('ip_docs_redir')) {
+            sessionStorage.setItem('ip_docs_redir', '1');
+            window.location.replace(target);
+            return;
+          }
+        } catch (e) {
+          window.location.replace(target);
+          return;
+        }
+        var root = document.getElementById('root');
+        if (root && !root.innerHTML.trim()) {
+          root.innerHTML =
+            '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#07090d;color:#f6f3ec;font-family:sans-serif;text-align:center;">' +
+            '<div style="max-width:440px;border:1px solid rgba(212,175,55,0.35);border-radius:18px;background:#0e1117;padding:28px 24px;">' +
+            '<h1 style="margin:0 0 8px;color:#f3d88b;font-size:20px;">Ibrahim ProfileHub</h1>' +
+            '<p style="margin:0 0 18px;font-size:14px;color:#c8c3b8;">পোর্টফোলিও ওপেন করতে নিচের বাটনে ক্লিক করুন।</p>' +
+            '<a href="' + target + '" style="display:inline-block;padding:11px 20px;border-radius:10px;background:linear-gradient(90deg,#d4af37,#b8862d);color:#07090d;text-decoration:none;font-weight:700;">Open Portfolio</a>' +
+            '</div></div>';
+        }
+      })();
+    </script>
+  </body>
+</html>
